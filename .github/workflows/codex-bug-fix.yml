@@ -113,6 +113,7 @@ jobs:
         run: |
           git add -N .
           git diff --binary HEAD -- . > codex.patch
+          cp "$RUNNER_TEMP/codex-output.md" codex-output.md
           if [ -s codex.patch ]; then
             echo "has_patch=true" >> "$GITHUB_OUTPUT"
           else
@@ -126,7 +127,7 @@ jobs:
           name: codex-fix-${{ inputs.issue_key }}
           path: |
             codex.patch
-            ${{ runner.temp }}/codex-output.md
+            codex-output.md
           if-no-files-found: error
           retention-days: 7
 
@@ -150,9 +151,10 @@ jobs:
         uses: actions/download-artifact@v4
         with:
           name: codex-fix-${{ inputs.issue_key }}
+          path: codex-artifact
 
       - name: Apply patch
-        run: git apply --index codex.patch
+        run: git apply --index codex-artifact/codex.patch
 
       - name: Create branch and commit
         env:
