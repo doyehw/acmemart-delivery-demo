@@ -20,5 +20,7 @@
 - Include the Jira issue ID.
 - Explain the root cause and changed behavior.
 - List all verification results.
-- Work only on a feature branch.
+- When running in Codex Action, leave verified changes in the working tree.
+- The GitHub Actions workflow—not Codex—creates the feature branch, commit,
+  and pull request.
 - Never merge or deploy changes.
