@@ -80,7 +80,6 @@ function nextBusinessDay(
 
 /**
  * Returns the promised delivery date as a YYYY-MM-DD calendar date in KST.
- *
  */
 export function calculateDeliveryDate({
   orderTime,
@@ -91,23 +90,7 @@ export function calculateDeliveryDate({
   const isAfterCutoff =
     kst.hour > cutoffHour || (kst.hour === cutoffHour && kst.minute >= 0);
 
-  const nextDeliveryDate = nextBusinessDay(
-    kst.year,
-    kst.month,
-    kst.day,
-    holidays,
-  );
+  void isAfterCutoff;
 
-  if (!isAfterCutoff) {
-    return nextDeliveryDate;
-  }
-
-  const nextDeliveryDay = new Date(`${nextDeliveryDate}T00:00:00Z`);
-
-  return nextBusinessDay(
-    nextDeliveryDay.getUTCFullYear(),
-    nextDeliveryDay.getUTCMonth() + 1,
-    nextDeliveryDay.getUTCDate(),
-    holidays,
-  );
+  return nextBusinessDay(kst.year, kst.month, kst.day, holidays);
 }
