@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       issue_key:
-        description: Jira issue key, for example COM-7
+        description: Jira issue key, for example COM-8
         required: true
         type: string
       issue_summary:
