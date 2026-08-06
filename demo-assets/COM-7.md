@@ -31,7 +31,7 @@ Fulfillment cutoff: 11:00 PM KST
 Promised date: Tuesday, Aug 11
 ```
 
-![COM-7 reproduction showing the incorrect next-day promise](./acmemart-demo-start.png)
+![COM-7 mobile reproduction showing the incorrect next-day promise at 11:01](./acmemart-demo-mobile-v2.png)
 
 ## Expected
 
