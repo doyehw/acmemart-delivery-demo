@@ -54,22 +54,28 @@ function nextBusinessDay(
   month: number,
   day: number,
   holidays: readonly string[],
+  businessDays = 1,
 ): string {
   const candidate = new Date(Date.UTC(year, month - 1, day));
+  let remainingBusinessDays = businessDays;
 
   do {
     candidate.setUTCDate(candidate.getUTCDate() + 1);
-  } while (
-    candidate.getUTCDay() === 0 ||
-    candidate.getUTCDay() === 6 ||
-    holidays.includes(
-      toDateKey(
-        candidate.getUTCFullYear(),
-        candidate.getUTCMonth() + 1,
-        candidate.getUTCDate(),
-      ),
-    )
-  );
+    const isBusinessDay =
+      candidate.getUTCDay() !== 0 &&
+      candidate.getUTCDay() !== 6 &&
+      !holidays.includes(
+        toDateKey(
+          candidate.getUTCFullYear(),
+          candidate.getUTCMonth() + 1,
+          candidate.getUTCDate(),
+        ),
+      );
+
+    if (isBusinessDay) {
+      remainingBusinessDays -= 1;
+    }
+  } while (remainingBusinessDays > 0);
 
   return toDateKey(
     candidate.getUTCFullYear(),
@@ -81,8 +87,7 @@ function nextBusinessDay(
 /**
  * Returns the promised delivery date as a YYYY-MM-DD calendar date in KST.
  *
- * COM-7 is intentionally present in this demo-start implementation:
- * the cutoff state is calculated but not applied to the promised date.
+ * Orders at or after the cutoff are promised one additional business day later.
  */
 export function calculateDeliveryDate({
   orderTime,
@@ -93,8 +98,11 @@ export function calculateDeliveryDate({
   const isAfterCutoff =
     kst.hour > cutoffHour || (kst.hour === cutoffHour && kst.minute >= 0);
 
-  // Intentional demo bug: COM-7. This result is not yet applied.
-  void isAfterCutoff;
-
-  return nextBusinessDay(kst.year, kst.month, kst.day, holidays);
+  return nextBusinessDay(
+    kst.year,
+    kst.month,
+    kst.day,
+    holidays,
+    isAfterCutoff ? 2 : 1,
+  );
 }
