@@ -1,4 +1,4 @@
-# COM-142: Incorrect promised delivery date after fulfillment cutoff
+# COM-7: Incorrect promised delivery date after fulfillment cutoff
 
 ## Type
 
@@ -31,7 +31,7 @@ Fulfillment cutoff: 11:00 PM KST
 Promised date: Tuesday, Aug 11
 ```
 
-![COM-142 reproduction showing the incorrect next-day promise](./acmemart-demo-start.png)
+![COM-7 reproduction showing the incorrect next-day promise](./acmemart-demo-start.png)
 
 ## Expected
 

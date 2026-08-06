@@ -81,7 +81,7 @@ function nextBusinessDay(
 /**
  * Returns the promised delivery date as a YYYY-MM-DD calendar date in KST.
  *
- * COM-142 is intentionally present in this demo-start implementation:
+ * COM-7 is intentionally present in this demo-start implementation:
  * the cutoff state is calculated but not applied to the promised date.
  */
 export function calculateDeliveryDate({
@@ -93,7 +93,7 @@ export function calculateDeliveryDate({
   const isAfterCutoff =
     kst.hour > cutoffHour || (kst.hour === cutoffHour && kst.minute >= 0);
 
-  // Intentional demo bug: COM-142. This result is not yet applied.
+  // Intentional demo bug: COM-7. This result is not yet applied.
   void isAfterCutoff;
 
   return nextBusinessDay(kst.year, kst.month, kst.day, holidays);

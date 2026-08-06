@@ -3,14 +3,14 @@
 A synthetic e-commerce product page created for a five-minute Codex SE
 interview demonstration.
 
-The repository intentionally contains Jira bug **COM-142**: an order placed at
+The repository intentionally contains Jira bug **COM-7**: an order placed at
 or after the 11:00 PM KST fulfillment cutoff is still promised for the next
 business day.
 
 ## Demo scenario
 
 ```text
-Jira COM-142
+Jira COM-7
 → One bounded Codex task
 → Minimal code fix and regression tests
 → GitHub pull request and CI
@@ -54,7 +54,7 @@ npm run build
 ```
 
 The existing tests intentionally cover ordinary weekday, weekend, and holiday
-behavior but omit the cutoff boundary cases described in COM-142. This mirrors
+behavior but omit the cutoff boundary cases described in COM-7. This mirrors
 a production bug that escaped an otherwise passing test suite.
 
 ## Repository map
@@ -64,7 +64,7 @@ src/components/ProductCard.tsx
     Synthetic AcmeMart product page
 
 src/delivery/calculateDeliveryDate.ts
-    Delivery-promise logic containing the intentional COM-142 bug
+    Delivery-promise logic containing the intentional COM-7 bug
 
 src/delivery/holidays.ts
     Synthetic holiday fixtures
@@ -72,7 +72,7 @@ src/delivery/holidays.ts
 tests/calculateDeliveryDate.test.ts
     Existing pre-fix tests
 
-demo-assets/COM-142.md
+demo-assets/COM-7.md
     Jira-ready synthetic bug payload
 
 AGENTS.md
