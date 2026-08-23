@@ -33,3 +33,17 @@ describe("calculateDeliveryDate existing behavior", () => {
     ).toBe("2026-08-12");
   });
 });
+
+describe("calculateDeliveryDate cutoff behavior", () => {
+  it("promises the next business day immediately before cutoff", () => {
+    expect(promisedDate("2026-08-10T22:59:00+09:00")).toBe("2026-08-11");
+  });
+
+  it("adds one business day exactly at cutoff", () => {
+    expect(promisedDate("2026-08-10T23:00:00+09:00")).toBe("2026-08-12");
+  });
+
+  it("adds one business day immediately after cutoff", () => {
+    expect(promisedDate("2026-08-10T23:01:00+09:00")).toBe("2026-08-12");
+  });
+});
