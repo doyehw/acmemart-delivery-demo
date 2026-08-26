@@ -90,7 +90,17 @@ export function calculateDeliveryDate({
   const isAfterCutoff =
     kst.hour > cutoffHour || (kst.hour === cutoffHour && kst.minute >= 0);
 
-  void isAfterCutoff;
+  const firstBusinessDay = nextBusinessDay(
+    kst.year,
+    kst.month,
+    kst.day,
+    holidays,
+  );
 
-  return nextBusinessDay(kst.year, kst.month, kst.day, holidays);
+  if (isAfterCutoff) {
+    const [year, month, day] = firstBusinessDay.split("-").map(Number);
+    return nextBusinessDay(year, month, day, holidays);
+  }
+
+  return firstBusinessDay;
 }
