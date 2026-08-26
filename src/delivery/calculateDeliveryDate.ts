@@ -89,8 +89,17 @@ export function calculateDeliveryDate({
   const kst = getKstParts(orderTime);
   const isAfterCutoff =
     kst.hour > cutoffHour || (kst.hour === cutoffHour && kst.minute >= 0);
+  const deliveryDate = nextBusinessDay(
+    kst.year,
+    kst.month,
+    kst.day,
+    holidays,
+  );
 
-  void isAfterCutoff;
+  if (isAfterCutoff) {
+    const [year, month, day] = deliveryDate.split("-").map(Number);
+    return nextBusinessDay(year, month, day, holidays);
+  }
 
-  return nextBusinessDay(kst.year, kst.month, kst.day, holidays);
+  return deliveryDate;
 }

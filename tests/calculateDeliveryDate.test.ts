@@ -33,3 +33,23 @@ describe("calculateDeliveryDate existing behavior", () => {
     ).toBe("2026-08-12");
   });
 });
+
+describe("calculateDeliveryDate cutoff behavior", () => {
+  it("promises the next business day immediately before cutoff", () => {
+    expect(promisedDate("2026-08-10T22:59:00+09:00")).toBe("2026-08-11");
+  });
+
+  it("adds a business day exactly at cutoff", () => {
+    expect(promisedDate("2026-08-10T23:00:00+09:00")).toBe("2026-08-12");
+  });
+
+  it("adds a business day immediately after cutoff", () => {
+    expect(promisedDate("2026-08-10T23:01:00+09:00")).toBe("2026-08-12");
+  });
+
+  it("skips weekends and holidays when adding the business day", () => {
+    expect(
+      promisedDate("2026-08-13T23:01:00+09:00", ["2026-08-14"]),
+    ).toBe("2026-08-18");
+  });
+});
