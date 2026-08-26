@@ -33,3 +33,17 @@ describe("calculateDeliveryDate existing behavior", () => {
     ).toBe("2026-08-12");
   });
 });
+
+describe("COM-11 cutoff behavior", () => {
+  it("promises the next business day immediately before cutoff", () => {
+    expect(promisedDate("2026-08-10T22:59:59+09:00")).toBe("2026-08-11");
+  });
+
+  it("adds a business day exactly at cutoff", () => {
+    expect(promisedDate("2026-08-10T23:00:00+09:00")).toBe("2026-08-12");
+  });
+
+  it("adds a business day immediately after cutoff", () => {
+    expect(promisedDate("2026-08-10T23:00:01+09:00")).toBe("2026-08-12");
+  });
+});
